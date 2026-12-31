@@ -1,0 +1,14 @@
+services:
+  weather-bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - bot-data:/data
+    # Hardening (see docs/threat-model, T8). The bot needs no inbound ports.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  bot-data:
