@@ -4,6 +4,16 @@
 
 A small Discord weather bot in Python. It is a learning project for three things: building a bot, testing as much as possible **without Discord**, and practicing CI/CD with a threat model.
 
+## Docs
+
+| | |
+|---|---|
+| [Setup](docs/SETUP.md) | Discord app, token, Docker |
+| [Architecture](docs/ARCHITECTURE.md) | How it is built and why |
+| [Development](docs/DEVELOPMENT.md) | Testing approach and workflow |
+| [CI/CD](docs/CICD.md) | Pipelines and branch protection |
+| [**Threat model**](docs/threat-model/THREAT_MODEL.md) | STRIDE analysis, plus a [Threat Dragon file](docs/threat-model/weather-bot.threatdragon.json) |
+
 ## Commands
 
 | Command | What it does |
