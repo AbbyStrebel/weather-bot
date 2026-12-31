@@ -31,15 +31,18 @@ Weather data comes from [Open-Meteo](https://open-meteo.com/) (no API key). The 
 src/weather_bot/
   models.py          pydantic models, always metric
   weather_client.py  Open-Meteo client (httpx client is injected)
+  cache.py           10-minute TTL cache around any provider
+  service.py         provider + prefs -> reply text (no Discord)
   units.py           conversions and WMO weather-code names
   formatting.py      Report -> text
   prefs.py           SQLite per-user unit preference
   bot.py             Discord glue only, intentionally thin
-tests/               everything except bot.py, no network, no Discord
+tests/               no network, no Discord; bot.py callbacks tested with fake interactions
+requirements.txt     hash-locked dependencies used by the Docker image
 docs/                setup guide and threat model
 ```
 
-The rule: **logic goes in modules that do not import `discord`**. `bot.py` only maps slash commands onto them, which is why it is the one file excluded from coverage.
+The rule: **logic goes in modules that do not import `discord`**. `bot.py` only maps slash commands onto them.
 
 ## Develop
 
@@ -48,7 +51,7 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e '.[dev]'
 ruff check . && ruff format --check .
 pytest
-pip-audit
+pip-audit -r requirements.txt
 ```
 
 ## Run it
@@ -65,7 +68,7 @@ docker compose logs -f
 
 | Workflow | Checks |
 |---|---|
-| `ci.yml` | ruff, pytest (3.12 and 3.13), pip-audit, gitleaks, Docker build + Trivy. A final `CI green` job is the single branch-protection check. |
+| `ci.yml` | ruff, pytest (3.12, 3.13, 3.14, 90% coverage minimum), pip-audit, gitleaks, Docker build + non-root smoke test + Trivy. A final `CI green` job is the single branch-protection check. |
 | `codeql.yml` | CodeQL static analysis, weekly and on PRs. |
 | `dependabot.yml` | Weekly updates for pip, Actions and Docker. |
 

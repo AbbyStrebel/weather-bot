@@ -12,7 +12,11 @@ class PrefsStore:
     def __init__(self, path: str | Path) -> None:
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
+        # Calls are synchronous and run on the event loop. That is fine for one tiny table
+        # on a local volume; revisit (asyncio.to_thread) if traffic grows.
         self._db = sqlite3.connect(str(path))
+        # Overwrite deleted rows so /forgetme actually removes the data from the file.
+        self._db.execute("PRAGMA secure_delete = ON")
         self._db.execute(
             "CREATE TABLE IF NOT EXISTS prefs ("
             " user_id INTEGER PRIMARY KEY,"

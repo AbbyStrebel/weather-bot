@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Apply the branch protection described in docs/CICD.md to main.
+# The check is bound to the GitHub Actions app (id 15368), so a status posted by anything else
+# under the same name does not satisfy it.
 # Needs: gh authenticated with admin rights on the repo. Safe to re-run (it replaces the rule).
 set -euo pipefail
 
@@ -8,7 +10,7 @@ BRANCH="${2:-main}"
 
 gh api --method PUT "repos/${REPO}/branches/${BRANCH}/protection" --input - <<'JSON'
 {
-  "required_status_checks": { "strict": true, "contexts": ["CI green"] },
+  "required_status_checks": { "strict": true, "checks": [{ "context": "CI green", "app_id": 15368 }] },
   "enforce_admins": true,
   "required_pull_request_reviews": {
     "required_approving_review_count": 0,

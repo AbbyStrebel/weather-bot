@@ -1,7 +1,9 @@
 services:
   weather-bot:
     build: .
-    restart: unless-stopped
+    init: true # PID 1 forwards signals, so `docker stop` is a clean shutdown
+    # A revoked token should not retry forever against Discord's login endpoint.
+    restart: on-failure:5
     env_file: .env
     volumes:
       - bot-data:/data
@@ -9,6 +11,13 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 100
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
 
 volumes:
   bot-data:

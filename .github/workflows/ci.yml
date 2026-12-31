@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.12", "3.13"]
+        python: ["3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,7 +35,7 @@ jobs:
       - run: pytest --cov-report=xml
       - name: Dependency audit
         if: matrix.python == '3.12'
-        run: pip-audit
+        run: pip-audit -r requirements.txt
 
   secrets:
     name: secret scan
@@ -57,6 +57,8 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build -t weather-bot:ci .
+      - name: Smoke test (imports inside the image, as the non-root user)
+        run: docker run --rm weather-bot:ci python -c "import weather_bot.bot, os; assert os.getuid() != 0"
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           image-ref: weather-bot:ci
@@ -70,9 +72,7 @@ jobs:
     needs: [lint-test, secrets, container]
     runs-on: ubuntu-latest
     steps:
-      - name: Require all jobs to succeed
-        run: |
-          if [ "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "true" ]; then
-            echo "A required job failed or was cancelled." >&2
-            exit 1
-          fi
+      - name: Require every job to have succeeded (skipped does not count)
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: echo "$RESULTS" | jq -e 'all(. == "success")'

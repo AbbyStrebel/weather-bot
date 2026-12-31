@@ -11,15 +11,16 @@ class Units(StrEnum):
 
 
 def temperature(celsius: float, units: Units) -> str:
+    # round() returns an int, so we never print "-0".
     if units is Units.IMPERIAL:
-        return f"{celsius * 9 / 5 + 32:.0f}°F"
-    return f"{celsius:.0f}°C"
+        return f"{round(celsius * 9 / 5 + 32)}°F"
+    return f"{round(celsius)}°C"
 
 
 def speed(kmh: float, units: Units) -> str:
     if units is Units.IMPERIAL:
-        return f"{kmh * 0.621371:.0f} mph"
-    return f"{kmh:.0f} km/h"
+        return f"{round(kmh * 0.621371)} mph"
+    return f"{round(kmh)} km/h"
 
 
 # WMO weather interpretation codes, as used by Open-Meteo.

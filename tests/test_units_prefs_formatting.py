@@ -76,4 +76,20 @@ def test_prefs_persist_to_disk(tmp_path):
     a = PrefsStore(path)
     a.set_units(7, Units.IMPERIAL)
     a.close()
-    assert PrefsStore(path).get_units(7) is Units.IMPERIAL
+    b = PrefsStore(path)
+    assert b.get_units(7) is Units.IMPERIAL
+    b.close()
+
+
+def test_no_negative_zero():
+    assert temperature(-0.4, Units.METRIC) == "0°C"
+    assert temperature(-17.9, Units.IMPERIAL) == "0°F"
+    assert speed(0.3, Units.METRIC) == "0 km/h"
+
+
+def test_secure_delete_is_enabled(tmp_path):
+    # PRAGMA secure_delete makes SQLite overwrite deleted rows, so /forgetme leaves no residue.
+    for path in (":memory:", tmp_path / "p.sqlite3"):
+        store = PrefsStore(path)
+        assert store._db.execute("PRAGMA secure_delete").fetchone()[0] == 1
+        store.close()
