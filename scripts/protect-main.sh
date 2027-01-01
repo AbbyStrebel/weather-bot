@@ -8,7 +8,7 @@ set -euo pipefail
 REPO="${1:-AbbyStrebel/weather-bot}"
 BRANCH="${2:-main}"
 
-gh api --method PUT "repos/${REPO}/branches/${BRANCH}/protection" --input - <<'JSON'
+gh api --method PUT "repos/${REPO}/branches/${BRANCH}/protection" --input - >/dev/null <<'JSON'
 {
   "required_status_checks": { "strict": true, "checks": [{ "context": "CI green", "app_id": 15368 }] },
   "enforce_admins": true,
@@ -25,9 +25,9 @@ gh api --method PUT "repos/${REPO}/branches/${BRANCH}/protection" --input - <<'J
 JSON
 
 # Repo-level security features (idempotent). Some need a public repo or GitHub Advanced Security.
-gh api --method PUT "repos/${REPO}/vulnerability-alerts" || echo "skip: vulnerability alerts"
-gh api --method PUT "repos/${REPO}/automated-security-fixes" || echo "skip: automated security fixes"
-gh api --method PATCH "repos/${REPO}" --input - <<'JSON' || echo "skip: secret scanning"
+gh api --method PUT "repos/${REPO}/vulnerability-alerts" >/dev/null || echo "skip: vulnerability alerts"
+gh api --method PUT "repos/${REPO}/automated-security-fixes" >/dev/null || echo "skip: automated security fixes"
+gh api --method PATCH "repos/${REPO}" --input - >/dev/null <<'JSON' || echo "skip: secret scanning"
 { "security_and_analysis": {
     "secret_scanning": { "status": "enabled" },
     "secret_scanning_push_protection": { "status": "enabled" } },

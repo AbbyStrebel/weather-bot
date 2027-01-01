@@ -12,3 +12,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # Stay on Python 3.12 (the lockfile is compiled for it, CI covers 3.12-3.14).
+      # Digest and patch updates still come through. Bump the version by hand, and
+      # regenerate requirements.txt in the same PR.
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
