@@ -69,6 +69,7 @@ def test_prefs_default_set_update_delete():
     store.delete(1)
     assert store.get_units(1) is Units.METRIC
     assert store.get_units(2) is Units.IMPERIAL
+    store.close()
 
 
 def test_prefs_persist_to_disk(tmp_path):

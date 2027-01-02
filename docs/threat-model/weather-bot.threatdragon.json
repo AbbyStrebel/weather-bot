@@ -7,59 +7,155 @@
     "id": 0
   },
   "detail": {
-    "contributors": [],
+    "configuration": {
+      "renderMarkdown": true
+    },
+    "contributors": [
+      {
+        "name": "Abby Strebel"
+      }
+    ],
     "diagrams": [
       {
         "id": 0,
         "title": "Runtime and delivery data flow",
         "diagramType": "STRIDE",
+        "description": "",
         "placeholder": "Runtime and delivery data flow",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
         "version": "2.5.0",
         "cells": [
           {
-            "id": "b-host",
             "shape": "trust-boundary-box",
+            "id": "87863c7c-c662-5f5c-88b2-25ae19f3c2b5",
+            "zIndex": -50,
             "position": {
-              "x": 480,
-              "y": 40
+              "x": 470,
+              "y": 20
             },
             "size": {
-              "width": 360,
+              "width": 400,
               "height": 330
             },
             "attrs": {
               "label": {
-                "text": "Home server (trust boundary)"
+                "text": "Home server"
               }
             },
             "visible": true,
-            "zIndex": 0,
             "data": {
               "type": "tm.BoundaryBox",
-              "name": "Home server (trust boundary)",
+              "name": "Home server",
               "description": "",
               "isTrustBoundary": true,
               "hasOpenThreats": false
             }
           },
           {
-            "id": "user",
             "shape": "actor",
+            "id": "768a7590-b289-5749-a253-4c8c4e101663",
             "position": {
-              "x": 40,
-              "y": 150
+              "x": 30,
+              "y": 120
             },
             "size": {
               "width": 140,
               "height": 70
             },
             "attrs": {
-              "label": {
+              "text": {
                 "text": "Discord user"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "e82d886d-1e80-5e4a-b8a7-21b0396355cb"
+                },
+                {
+                  "group": "right",
+                  "id": "7a950b46-c7ea-5e87-86b5-c2d59d061acc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "65ac83d1-d140-5549-856a-64013da956bf"
+                },
+                {
+                  "group": "left",
+                  "id": "62f64779-4f0d-5a23-8bab-cb9659901415"
+                }
+              ]
+            },
             "data": {
               "type": "tm.Actor",
               "name": "Discord user",
@@ -67,55 +163,116 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "threats": [
-                {
-                  "id": "T4-1",
-                  "title": "Quota exhaustion / DoS against upstream or bot",
-                  "status": "Mitigated",
-                  "severity": "Medium",
-                  "type": "Denial of service",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Per-user cooldown on every command; global cap of 5 concurrent upstream calls; 10 s timeout; 10-minute cache; days and query length capped; container memory and PID limits.",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 1,
-                  "score": ""
-                },
-                {
-                  "id": "T6-2",
-                  "title": "Mass-mention or markdown injection through echoed input",
-                  "status": "Mitigated",
-                  "severity": "Low",
-                  "type": "Tampering",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "AllowedMentions.none(); error messages are fixed strings and never echo input; only API-provided place names are echoed (max 100 chars, accepted risk).",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 2,
-                  "score": ""
-                }
-              ],
-              "isTrustBoundary": false
+              "isTrustBoundary": false,
+              "threats": [],
+              "providesAuthentication": false
             }
           },
           {
-            "id": "discord",
             "shape": "actor",
+            "id": "f255ca5c-72ab-56b7-a549-b14d82ac58bb",
             "position": {
               "x": 250,
-              "y": 150
+              "y": 120
             },
             "size": {
-              "width": 140,
+              "width": 150,
               "height": 70
             },
             "attrs": {
-              "label": {
+              "text": {
                 "text": "Discord platform"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "00c5864e-1c99-5156-be29-3ad60fc02311"
+                },
+                {
+                  "group": "right",
+                  "id": "3c54ed30-499f-58d3-9a0d-8925345c6036"
+                },
+                {
+                  "group": "bottom",
+                  "id": "e0641e47-a706-5a74-8d39-00fb7dd8fae7"
+                },
+                {
+                  "group": "left",
+                  "id": "397fefdc-0a78-5936-b221-ebe932084d26"
+                }
+              ]
+            },
             "data": {
               "type": "tm.Actor",
               "name": "Discord platform",
@@ -123,97 +280,276 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
+              "isTrustBoundary": false,
               "threats": [],
-              "isTrustBoundary": false
+              "providesAuthentication": true
             }
           },
           {
-            "id": "bot",
             "shape": "process",
+            "id": "51c99762-ff1e-5b21-b608-9abecccec2cd",
             "position": {
-              "x": 540,
-              "y": 140
+              "x": 560,
+              "y": 100
             },
             "size": {
               "width": 140,
-              "height": 70
+              "height": 110
             },
             "attrs": {
-              "label": {
-                "text": "weather-bot (container)"
+              "text": {
+                "text": "weather-bot container"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "c2dcb49c-23b0-5c6f-9d83-bde71c3dd46f"
+                },
+                {
+                  "group": "right",
+                  "id": "6ecafbd2-0a02-5c88-9c0d-c526e98acb09"
+                },
+                {
+                  "group": "bottom",
+                  "id": "3d937a9c-90c6-5927-9be9-01286c61e75a"
+                },
+                {
+                  "group": "left",
+                  "id": "e4787de3-bc46-5554-ab5b-a3709098275a"
+                }
+              ]
+            },
             "data": {
               "type": "tm.Process",
-              "name": "weather-bot (container)",
+              "name": "weather-bot container",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
+              "isTrustBoundary": false,
               "threats": [
                 {
-                  "id": "T1-3",
+                  "id": "4008ff64-2b76-5fec-9941-56489594250b",
                   "title": "Discord token leaked via repo, logs, image or CI",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Information disclosure",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Env var only; .env git-ignored and excluded from image; gitleaks in CI; httpx/httpcore logging at WARNING; token never in CI.",
+                  "description": "The bot token gives full control of the bot account. It could leak through a commit, a log line, a container image layer or a CI log.",
+                  "mitigation": "Env var only. .env git-ignored and excluded from the image. gitleaks in CI. httpx and httpcore loggers set to WARNING. The token is never available to CI.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 3,
+                  "number": 1,
                   "score": ""
                 },
                 {
-                  "id": "T8-4",
+                  "id": "d7228f14-7c31-54ba-aaee-cfb007f97205",
                   "title": "Container breakout or excess privilege",
                   "status": "Mitigated",
                   "severity": "Medium",
                   "type": "Elevation of privilege",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Non-root; read-only rootfs; cap_drop ALL; no-new-privileges; memory and PID limits; no published ports; init: true.",
+                  "description": "A bug in the bot or a dependency could be used to escape or abuse the container.",
+                  "mitigation": "Non-root user, read-only root filesystem, cap_drop ALL, no-new-privileges, memory and PID limits, no published ports, init: true.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 4,
+                  "number": 2,
                   "score": ""
                 },
                 {
-                  "id": "T10-5",
-                  "title": "No audit trail of who ran what",
-                  "status": "Mitigated",
+                  "id": "706125df-f6c7-5204-9e24-e1483dad502c",
+                  "title": "No per-user audit trail",
+                  "status": "Accepted",
                   "severity": "Low",
                   "type": "Repudiation",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Logs command name and error class only, never user content; no per-user audit trail (accepted for v1).",
+                  "description": "The bot cannot prove who ran which command.",
+                  "mitigation": "Logs command name and error class only, never user content. No per-user audit trail. Accepted for v1. Revisit if moderation features are added.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 5,
+                  "number": 3,
                   "score": ""
                 }
               ],
-              "isTrustBoundary": false
+              "privilegeLevel": "non-root",
+              "handlesCardPayment": false
             }
           },
           {
-            "id": "db",
             "shape": "store",
+            "id": "ee2af032-7b76-5b2c-8d15-c32df10c66ef",
             "position": {
-              "x": 540,
-              "y": 270
+              "x": 560,
+              "y": 260
             },
             "size": {
-              "width": 140,
+              "width": 150,
               "height": 70
             },
             "attrs": {
-              "label": {
+              "text": {
                 "text": "Prefs SQLite"
+              },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "d02beb90-c092-52db-b000-7a30451f8595"
+                },
+                {
+                  "group": "right",
+                  "id": "915e66c9-7e3f-5b19-86c2-24b314a9394f"
+                },
+                {
+                  "group": "bottom",
+                  "id": "00a16534-a15e-58ac-a02a-6b96342ddbe8"
+                },
+                {
+                  "group": "left",
+                  "id": "a3a9cb1d-bea8-59ed-879b-c4fefc2ac1a7"
+                }
+              ]
+            },
             "data": {
               "type": "tm.Store",
               "name": "Prefs SQLite",
@@ -221,42 +557,132 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
+              "isTrustBoundary": false,
               "threats": [
                 {
-                  "id": "T7-6",
-                  "title": "Preference DB disclosed or tampered with",
+                  "id": "4e4d4a76-e33b-5785-9725-2e4cf1994f50",
+                  "title": "Preferences DB disclosed or tampered with",
                   "status": "Mitigated",
                   "severity": "Low",
                   "type": "Information disclosure",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Only user ID and unit stored; parameterized SQL; CHECK constraint; PRAGMA secure_delete=ON; /forgetme deletes the row; backups out of scope.",
+                  "description": "The SQLite file holds Discord user IDs and a unit choice. Someone with the volume could read it, or recover rows deleted by /forgetme.",
+                  "mitigation": "Only user ID and unit stored. Parameterized SQL with a CHECK constraint. PRAGMA secure_delete=ON. /forgetme deletes the row. Backups and snapshots are out of scope.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 6,
+                  "number": 4,
                   "score": ""
                 }
               ],
-              "isTrustBoundary": false
+              "isALog": false,
+              "isEncrypted": false,
+              "isSigned": false,
+              "storesCredentials": false
             }
           },
           {
-            "id": "meteo",
             "shape": "actor",
+            "id": "ec7b1ba4-b638-50b2-8ea7-b5e17802a6b6",
             "position": {
-              "x": 960,
-              "y": 150
+              "x": 980,
+              "y": 120
             },
             "size": {
-              "width": 140,
+              "width": 150,
               "height": 70
             },
             "attrs": {
-              "label": {
+              "text": {
                 "text": "Open-Meteo API"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "423b859f-5cce-525e-bb24-714157a6ea7d"
+                },
+                {
+                  "group": "right",
+                  "id": "9f71dedd-fa0a-5422-a5de-f2fba149cdcc"
+                },
+                {
+                  "group": "bottom",
+                  "id": "8aebe8c1-49b8-55ff-a983-b6d456222ae2"
+                },
+                {
+                  "group": "left",
+                  "id": "448d3a50-d4f2-5607-a19a-5c7140129b5c"
+                }
+              ]
+            },
             "data": {
               "type": "tm.Actor",
               "name": "Open-Meteo API",
@@ -264,42 +690,116 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
-              "threats": [
-                {
-                  "id": "T3-7",
-                  "title": "Spoofed or tampered weather API response",
-                  "status": "Mitigated",
-                  "severity": "Medium",
-                  "type": "Spoofing",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "HTTPS; 256 KiB streamed response cap; pydantic validation into bounded models; replies truncated to 2000 chars.",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 7,
-                  "score": ""
-                }
-              ],
-              "isTrustBoundary": false
+              "isTrustBoundary": false,
+              "threats": [],
+              "providesAuthentication": false
             }
           },
           {
-            "id": "gh",
             "shape": "actor",
+            "id": "cf03bd2e-e507-5c95-87f0-6f01ffeb558b",
             "position": {
-              "x": 540,
-              "y": 440
+              "x": 470,
+              "y": 420
             },
             "size": {
               "width": 200,
               "height": 70
             },
             "attrs": {
-              "label": {
+              "text": {
                 "text": "GitHub (repo, Actions, GHCR)"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
               }
             },
             "visible": true,
             "zIndex": 1,
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "ec582a53-0da2-58d3-9ab4-8b9e96c9018e"
+                },
+                {
+                  "group": "right",
+                  "id": "69e5a63f-13ad-5f1a-b49e-5f317d3ffc35"
+                },
+                {
+                  "group": "bottom",
+                  "id": "56602fd7-07f5-555f-9228-6afac1171aea"
+                },
+                {
+                  "group": "left",
+                  "id": "10529297-a206-5c81-a9c8-39706ec268b9"
+                }
+              ]
+            },
             "data": {
               "type": "tm.Actor",
               "name": "GitHub (repo, Actions, GHCR)",
@@ -307,52 +807,89 @@
               "outOfScope": false,
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
+              "isTrustBoundary": false,
               "threats": [
                 {
-                  "id": "T2-8",
-                  "title": "Malicious or vulnerable dependency (supply chain)",
+                  "id": "48f93ebc-2210-5270-adba-901cf061dade",
+                  "title": "Malicious or vulnerable dependency or base image",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Tampering",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Hash-locked requirements.txt with pip --require-hashes; base image pinned by digest; pip-audit, Dependabot, CodeQL, Trivy.",
+                  "description": "A compromised PyPI package or base image would run inside the bot process with access to the Discord token.",
+                  "mitigation": "Hash-locked requirements.txt installed with pip --require-hashes. Base image pinned by digest. pip-audit, Dependabot, CodeQL and Trivy in CI. Review Dependabot PRs.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 8,
+                  "number": 5,
                   "score": ""
                 },
                 {
-                  "id": "T9-9",
+                  "id": "d792f69a-b6b1-58ba-9b53-095b06a2ff6f",
                   "title": "Compromised CI workflow or action",
                   "status": "Mitigated",
                   "severity": "High",
                   "type": "Elevation of privilege",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Actions pinned by SHA; contents: read; persist-credentials false; no Discord token in CI; CI green bound to the GitHub Actions app and fails on skipped jobs.",
+                  "description": "A malicious action or workflow change could tamper with builds or merge unreviewed code.",
+                  "mitigation": "Actions pinned by SHA. contents: read by default. persist-credentials false. No Discord token in CI. CI green bound to the GitHub Actions app and fails on skipped jobs. Branch protection on main.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 9,
+                  "number": 6,
                   "score": ""
                 }
               ],
-              "isTrustBoundary": false
+              "providesAuthentication": true
             }
           },
           {
-            "id": "f1",
             "shape": "flow",
+            "id": "cf48a18e-2920-51c9-a6e9-75b52d08a65f",
+            "zIndex": 10,
+            "width": 200,
+            "height": 100,
             "source": {
-              "cell": "user"
+              "cell": "768a7590-b289-5749-a253-4c8c4e101663"
             },
             "target": {
-              "cell": "discord"
+              "cell": "f255ca5c-72ab-56b7-a549-b14d82ac58bb"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
             },
             "labels": [
-              "Slash command"
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Slash command",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
             ],
-            "vertices": [],
-            "zIndex": 10,
-            "attrs": {},
             "data": {
               "type": "tm.Flow",
               "name": "Slash command",
@@ -364,24 +901,63 @@
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "HTTPS",
+              "isTrustBoundary": false,
               "threats": []
             }
           },
           {
-            "id": "f2",
             "shape": "flow",
+            "id": "4290075a-8c2b-532c-9c0e-493e70ac1e7e",
+            "zIndex": 10,
+            "width": 200,
+            "height": 100,
             "source": {
-              "cell": "discord"
+              "cell": "f255ca5c-72ab-56b7-a549-b14d82ac58bb"
             },
             "target": {
-              "cell": "bot"
+              "cell": "51c99762-ff1e-5b21-b608-9abecccec2cd"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
             },
             "labels": [
-              "Interaction (gateway)"
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Interaction (gateway)",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
             ],
-            "vertices": [],
-            "zIndex": 10,
-            "attrs": {},
             "data": {
               "type": "tm.Flow",
               "name": "Interaction (gateway)",
@@ -393,41 +969,79 @@
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "HTTPS",
+              "isTrustBoundary": false,
               "threats": [
                 {
-                  "id": "T5-10",
-                  "title": "Crafted location string abuses the upstream request",
+                  "id": "6758d45e-0b10-58d1-ba8f-efade9a121e6",
+                  "title": "Quota exhaustion or denial of service",
                   "status": "Mitigated",
                   "severity": "Medium",
-                  "type": "Tampering",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Query sent as URL-encoded param; length cap and normalization; tested.",
+                  "type": "Denial of service",
+                  "description": "Many users or accounts could flood the bot, exhaust the upstream free tier or tie up the event loop.",
+                  "mitigation": "Per-user cooldown on every command. Global cap of 5 concurrent upstream calls. 10 s timeout. 10-minute cache. Days and query length capped. Container memory and PID limits.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 10,
+                  "number": 7,
                   "score": ""
                 }
               ]
             }
           },
           {
-            "id": "f3",
             "shape": "flow",
+            "id": "483dba3c-7ea6-506e-a74d-83a475f669bb",
+            "zIndex": 10,
+            "width": 200,
+            "height": 100,
             "source": {
-              "cell": "bot"
+              "cell": "51c99762-ff1e-5b21-b608-9abecccec2cd"
             },
             "target": {
-              "cell": "meteo"
+              "cell": "ec7b1ba4-b638-50b2-8ea7-b5e17802a6b6"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
             },
             "labels": [
-              "Geocode + forecast"
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Geocode + forecast request",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
             ],
-            "vertices": [],
-            "zIndex": 10,
-            "attrs": {},
             "data": {
               "type": "tm.Flow",
-              "name": "Geocode + forecast",
+              "name": "Geocode + forecast request",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -436,38 +1050,157 @@
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "HTTPS",
+              "isTrustBoundary": false,
               "threats": [
                 {
-                  "id": "T4-11",
-                  "title": "Quota exhaustion / DoS against upstream or bot",
+                  "id": "a91e54b1-d468-5bfd-96ad-84df28920227",
+                  "title": "Crafted location string abuses the upstream request",
                   "status": "Mitigated",
                   "severity": "Medium",
-                  "type": "Denial of service",
-                  "description": "See docs/threat-model/THREAT_MODEL.md.",
-                  "mitigation": "Per-user cooldown on every command; global cap of 5 concurrent upstream calls; 10 s timeout; 10-minute cache; days and query length capped; container memory and PID limits.",
+                  "type": "Tampering",
+                  "description": "User input is forwarded to the geocoding API. A crafted string could try to inject parameters or path segments.",
+                  "mitigation": "Query sent as a URL-encoded httpx param, never string-built. Length cap of 100 characters and whitespace normalization, also enforced by Discord.",
                   "modelType": "STRIDE",
-                  "new": false,
-                  "number": 11,
+                  "number": 8,
                   "score": ""
                 }
               ]
             }
           },
           {
-            "id": "f4",
             "shape": "flow",
+            "id": "4b65e034-2b98-5066-b849-58e4951d5b90",
+            "zIndex": 10,
+            "width": 200,
+            "height": 100,
             "source": {
-              "cell": "bot"
+              "cell": "ec7b1ba4-b638-50b2-8ea7-b5e17802a6b6"
             },
             "target": {
-              "cell": "db"
+              "cell": "51c99762-ff1e-5b21-b608-9abecccec2cd"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
             },
             "labels": [
-              "Read/write unit pref"
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Weather JSON response",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
             ],
-            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Weather JSON response",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "cfa4000e-28ab-5556-921b-5705786366fe",
+                  "title": "Spoofed, tampered or oversized API response",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Spoofing",
+                  "description": "A compromised or impersonated weather API could return malformed, huge or hostile data.",
+                  "mitigation": "HTTPS with certificate verification. 256 KiB streamed response cap. Pydantic validation into bounded models. Replies truncated to Discord's 2000 character limit.",
+                  "modelType": "STRIDE",
+                  "number": 9,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "56b9fc91-b888-51d4-95fe-7c2959115a18",
             "zIndex": 10,
-            "attrs": {},
+            "width": 200,
+            "height": 100,
+            "source": {
+              "cell": "51c99762-ff1e-5b21-b608-9abecccec2cd"
+            },
+            "target": {
+              "cell": "ee2af032-7b76-5b2c-8d15-c32df10c66ef"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Read/write unit pref",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
             "data": {
               "type": "tm.Flow",
               "name": "Read/write unit pref",
@@ -476,27 +1209,147 @@
               "reasonOutOfScope": "",
               "hasOpenThreats": false,
               "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": true,
-              "protocol": "HTTPS",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "SQLite (local file)",
+              "isTrustBoundary": false,
               "threats": []
             }
           },
           {
-            "id": "f5",
             "shape": "flow",
+            "id": "4070828d-b6e5-5f5b-80ce-bfc670308f33",
+            "zIndex": 10,
+            "width": 200,
+            "height": 100,
             "source": {
-              "cell": "gh"
+              "cell": "51c99762-ff1e-5b21-b608-9abecccec2cd"
             },
             "target": {
-              "cell": "bot"
+              "cell": "f255ca5c-72ab-56b7-a549-b14d82ac58bb"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": null
+              }
             },
             "labels": [
-              "Image pull / deploy"
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Reply message",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
             ],
-            "vertices": [],
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reply message",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "protocol": "HTTPS",
+              "isTrustBoundary": false,
+              "threats": [
+                {
+                  "id": "cb8b4c1f-3403-5b22-b47b-24be45ccc1fc",
+                  "title": "Mass-mention or Markdown/link injection in replies",
+                  "status": "Accepted",
+                  "severity": "Low",
+                  "type": "Tampering",
+                  "description": "Text echoed into a public channel could ping people or render links under the bot's name.",
+                  "mitigation": "AllowedMentions.none(). Error messages are fixed strings. Only the API-provided place name (max 100 chars) is echoed and could contain Markdown in theory. Accepted.",
+                  "modelType": "STRIDE",
+                  "number": 10,
+                  "score": ""
+                }
+              ]
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "2580c220-3226-56e2-ba23-c0892f5ea522",
             "zIndex": 10,
-            "attrs": {},
+            "width": 200,
+            "height": 100,
+            "source": {
+              "cell": "cf03bd2e-e507-5c95-87f0-6f01ffeb558b"
+            },
+            "target": {
+              "cell": "51c99762-ff1e-5b21-b608-9abecccec2cd"
+            },
+            "vertices": [],
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "strokeDasharray": "2 2"
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Image pull / deploy",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
             "data": {
               "type": "tm.Flow",
               "name": "Image pull / deploy",
@@ -508,6 +1361,7 @@
               "isEncrypted": true,
               "isPublicNetwork": true,
               "protocol": "HTTPS",
+              "isTrustBoundary": false,
               "threats": []
             }
           }
@@ -516,6 +1370,6 @@
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 11
+    "threatTop": 10
   }
 }
